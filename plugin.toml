@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-pubdev-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "pub.dev package versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-pubdev-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "pubdev.version/list",
+  "pubdev.version/get",
+  "pubdev.version/schema",
+  "health/check",
+]
+subject_kinds = ["pubdev.version"]
+
+[[env]]
+key = "PUBDEV_PACKAGE"
+description = "pub.dev package name, for example http."
+required = true
+
+[[env]]
+key = "PUBDEV_HOSTED_URL"
+description = "Optional hosted pub repository URL. Defaults to https://pub.dev."
+required = false
+
+[[env]]
+key = "PUBDEV_VERSION"
+description = "Optional local package version filter."
+required = false
+
+[[env]]
+key = "PUBDEV_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "PUBDEV_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
+
+[[env]]
+key = "PUBDEV_INCLUDE_METADATA"
+description = "Optional boolean to fetch pub.dev score and publisher metadata. Defaults to true."
+required = false
